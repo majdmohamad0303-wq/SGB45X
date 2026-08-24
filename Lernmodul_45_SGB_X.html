@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lernmodul: § 45 SGB X - Rücknahme rechtswidriger begünstigender Verwaltungsakte</title>
+    <style>
+        :root {
+            --primary: #2980b9;
+            --secondary: #2c3e50;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #333;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: var(--dark); margin: 0; padding: 0; line-height: 1.6; }
+        .stats-bar { position: sticky; top: 0; background: var(--secondary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); flex-wrap: wrap;}
+        .stats-bar span { font-weight: bold; margin-right: 15px; }
+        .controls { display: flex; gap: 10px; }
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: var(--secondary); border-bottom: 2px solid var(--light); padding-bottom: 10px; }
+        p { margin-bottom: 15px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; transition: background 0.3s; color: white; background: var(--primary); }
+        .btn:hover { background: #3498db; }
+        .btn-outline { background: transparent; border: 1px solid white; color: white; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+        
+        /* Arabic Text Setup */
+        .ar { direction: rtl; font-family: 'Amiri', 'Traditional Arabic', Tahoma, serif; text-align: right; color: #16a085; font-size: 1.25em; display: none; margin-top: 8px; margin-bottom: 15px; padding: 10px; background: #f0fbf9; border-right: 4px solid #16a085; }
+        .show-ar .ar { display: block; }
+        
+        /* Sections & Navigation */
+        .section { display: none; animation: fadeIn 0.5s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; }
+        
+        /* Cases & Info Boxes */
+        .case-box { border-left: 5px solid var(--warning); background: #fdfae6; padding: 15px; margin: 20px 0; border-radius: 0 4px 4px 0; }
+        .law-box { border-left: 5px solid var(--secondary); background: var(--light); padding: 15px; margin: 20px 0; font-family: 'Georgia', serif; font-style: italic; }
+        
+        /* Quizzes */
+        .quiz-container { margin-top: 30px; }
+        .question-card { border: 1px solid #ddd; padding: 20px; border-radius: 6px; margin-bottom: 20px; background: #fafafa; }
+        .options-list { list-style: none; padding: 0; }
+        .option-btn { display: block; width: 100%; text-align: left; padding: 12px 15px; margin: 8px 0; background: white; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; font-size: 16px; transition: 0.2s; }
+        .option-btn:hover { background: #f0f0f0; }
+        .option-btn:disabled { cursor: default; }
+        .option-btn.correct { background: #d5f5e3; border-color: var(--success); }
+        .option-btn.wrong { background: #fadbd8; border-color: var(--danger); }
+        
+        .feedback { display: none; margin-top: 15px; padding: 15px; border-radius: 4px; }
+        .feedback.success { display: block; background: #eafaf1; border-left: 4px solid var(--success); }
+        .feedback.error { display: block; background: #fceceb; border-left: 4px solid var(--danger); }
+        
+        .progress-container { width: 100%; background: #ddd; height: 8px; margin-top: 10px; border-radius: 4px; overflow: hidden; }
+        .progress-bar { height: 100%; background: var(--success); width: 0%; transition: width 0.3s; }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div class="stats-bar">
+    <div>
+        <span id="score-display">Punkte: 0</span>
+        <span id="progress-display">Fortschritt: 0/0 Fragen</span>
+    </div>
+    <div class="controls">
+        <button class="btn btn-outline" id="toggle-lang" onclick="toggleArabic()">Modus: Deutsch</button>
+        <button class="btn btn-outline" id="toggle-mode" onclick="toggleExamMode()">Modus: Lernen</button>
+    </div>
+</div>
+
+<div class="container">
+    
+    <!-- Start Screen -->
+    <div id="sec-start" class="section active">
+        <h1>Lernmodul: § 45 SGB X</h1>
+        <h3>Rücknahme eines rechtswidrigen begünstigenden Verwaltungsaktes</h3>
+        <p>Willkommen zu diesem professionellen Lernmodul. Es richtet sich an Mitarbeiterinnen und Mitarbeiter im Jobcenter sowie an Juristen, die das SGB II/SGB X vertiefen möchten.</p>
+        <div class="ar">مرحباً بك في وحدة التعلم المهنية حول المادة 45 من قانون الشؤون الاجتماعية (SGB X) - سحب القرار الإداري غير القانوني المنشئ لمصلحة.</div>
+        
+        <h4>Lernziele:</h4>
+        <ul>
+            <li>Verstehen des Unterschieds zwischen § 45 und § 48 SGB X.</li>
+            <li>Prüfung des Vertrauensschutzes (§ 45 Abs. 2 SGB X).</li>
+            <li>Ermessensausübung und Fristenberechnung in Jobcenter-Praxisfällen.</li>
+            <li>Sichere juristische Subsumtion (Tatbestand → Rechtsfolge).</li>
+        </ul>
+        
+        <p>Wählen Sie Ihren Modus und starten Sie das Modul:</p>
+        <button class="btn" onclick="startModule()">Modul Starten</button>
+    </div>
+
+    <!-- Abschnitt 1: Grundlagen -->
+    <div id="sec-1" class="section">
+        <h2>Abschnitt 1: Grundlagen</h2>
+        <p>Bevor wir § 45 SGB X prüfen, müssen die Grundbegriffe sitzen.</p>
+        
+        <div class="law-box">
+            <strong>Verwaltungsakt (VA):</strong> Jede Verfügung, Entscheidung oder andere hoheitliche Maßnahme, die eine Behörde zur Regelung eines Einzelfalls auf dem Gebiet des öffentlichen Rechts trifft und die auf unmittelbare Rechtswirkung nach außen gerichtet ist (§ 31 SGB X).
+            <div class="ar">القرار الإداري: أي إجراء تتخذه السلطة لتنظيم حالة فردية في مجال القانون العام ويكون له تأثير قانوني خارجي مباشر (المادة 31 SGB X).</div>
+        </div>
+        
+        <ul>
+            <li><strong>Begünstigend:</strong> Der VA begründet oder bestätigt ein Recht oder einen rechtlich erheblichen Vorteil (z.B. Bewilligungsbescheid über ALG II).
+                <div class="ar">قرار منشئ لمصلحة: القرار الذي يمنح أو يؤكد حقاً أو ميزة قانونية (مثل قرار الموافقة على إعانة البطالة).</div>
+            </li>
+            <li><strong>Rechtswidrig:</strong> Der VA stand bei seinem Erlass nicht im Einklang mit der objektiven Rechtslage (ursprüngliche Rechtswidrigkeit).
+                <div class="ar">غير قانوني: القرار الذي لم يكن متوافقاً مع الوضع القانوني الموضوعي وقت إصداره (عدم قانونية أصلية).</div>
+            </li>
+        </ul>
+        
+        <div class="case-box">
+            <strong>Beispiel Jobcenter:</strong> Das Jobcenter bewilligt Herrn A am 01.03. für sechs Monate Leistungen. Es übersieht dabei, dass A bereits am 15.02. eine gut bezahlte Arbeit aufgenommen hat. Der Bescheid war <em>von Anfang an (ursprünglich)</em> rechtswidrig. Dies ist ein Fall für <strong>§ 45 SGB X</strong>.
+        </div>
+
+        <div id="quiz-sec-1" class="quiz-container"></div>
+        
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevSection()">Zurück</button>
+            <button class="btn" onclick="nextSection()">Weiter zu Abschnitt 2</button>
+        </div>
+    </div>
+
+    <!-- Abschnitt 2: § 45 Abs. 1 -->
+    <div id="sec-2" class="section">
+        <h2>Abschnitt 2: § 45 Abs. 1 SGB X - Systematik</h2>
+        <p>Die Prüfung des § 45 SGB X folgt einem strengen juristischen Aufbau:</p>
+        
+        <ol>
+            <li><strong>Tatbestand:</strong> Liegt ein rechtswidriger begünstigender Verwaltungsakt vor? (Ursprüngliche Rechtswidrigkeit).</li>
+            <li><strong>Vertrauensschutz (§ 45 Abs. 2):</strong> Darf der Bescheid überhaupt zurückgenommen werden, oder schützt das Gesetz das Vertrauen des Bürgers?</li>
+            <li><strong>Rechtsfolge (Ermessen):</strong> Wenn die Rücknahme zulässig ist, <em>darf</em> die Behörde ihn zurücknehmen (Ermessensentscheidung), sie muss es aber nicht zwingend in jedem Fall (Ausnahme: z.B. § 330 Abs. 2 SGB III, bei SGB II i.V.m. § 40 Abs. 1 SGB II und § 330 Abs. 2 SGB III gebundenes Ermessen bei bestimmten Konstellationen, sonst reguläres Ermessen nach § 45 SGB X - Achtung auf SGB II Besonderheiten!).</li>
+            <li><strong>Verfahren & Fristen:</strong> Anhörung (§ 24 SGB X) und Jahresfrist (§ 45 Abs. 4 SGB X).</li>
+        </ol>
+
+        <div class="ar">
+            <ol>
+                <li>الوقائع: هل يوجد قرار إداري غير قانوني منشئ لمصلحة؟</li>
+                <li>حماية الثقة: هل يجوز سحب القرار أم أن القانون يحمي ثقة المواطن؟</li>
+                <li>الأثر القانوني (السلطة التقديرية): يجوز للسلطة سحب القرار (قرار تقديري).</li>
+                <li>الإجراءات والمهل الزمنية: الاستماع للمواطن ومهلة السنة.</li>
+            </ol>
+        </div>
+
+        <div id="quiz-sec-2" class="quiz-container"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevSection()">Zurück</button>
+            <button class="btn" onclick="nextSection()">Weiter zu Abschnitt 3</button>
+        </div>
+    </div>
+
+    <!-- Abschnitt 3: Vertrauensschutz -->
+    <div id="sec-3" class="section">
+        <h2>Abschnitt 3: Vertrauensschutz nach § 45 Abs. 2 SGB X</h2>
+        <p>Ein rechtswidriger begünstigender VA darf nicht zurückgenommen werden, soweit der Begünstigte auf den Bestand des VA vertraut hat und sein Vertrauen unter Abwägung mit dem öffentlichen Interesse <strong>schutzwürdig</strong> ist.</p>
+        
+        <h3>Wann ist Vertrauen NICHT schutzwürdig? (§ 45 Abs. 2 Satz 3 SGB X)</h3>
+        <p>In diesen 3 Fällen (Regelbeispiele) scheidet Vertrauensschutz absolut aus:</p>
+        <ul>
+            <li><strong>Nr. 1:</strong> Arglistige Täuschung, Drohung oder Bestechung.<br>
+            <div class="ar">الخداع المتعمد، التهديد، أو الرشوة.</div></li>
+            <li><strong>Nr. 2:</strong> Vorsätzlich oder grob fahrlässig falsche oder unvollständige Angaben gemacht.<br>
+            <div class="ar">تقديم بيانات كاذبة أو غير كاملة عمداً أو بإهمال جسيم.</div></li>
+            <li><strong>Nr. 3:</strong> Kenntnis oder grob fahrlässige Unkenntnis der Rechtswidrigkeit (z.B. der Bürger hätte beim Lesen des Bescheids sofort erkennen müssen, dass der Betrag viel zu hoch ist).<br>
+            <div class="ar">العلم أو الجهل الناتج عن إهمال جسيم بعدم قانونية القرار.</div></li>
+        </ul>
+
+        <div class="law-box">
+            <strong>Definition Grobe Fahrlässigkeit:</strong> Grobe Fahrlässigkeit liegt vor, wenn der Begünstigte die erforderliche Sorgfalt in besonders schwerem Maße verletzt hat (§ 45 Abs. 2 Satz 3 Nr. 3 Halbsatz 2 SGB X).
+            <div class="ar">تعريف الإهمال الجسيم: يحدث عندما ينتهك المستفيد العناية المطلوبة بدرجة شديدة الخطورة.</div>
+        </div>
+
+        <div id="quiz-sec-3" class="quiz-container"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevSection()">Zurück</button>
+            <button class="btn" onclick="nextSection()">Weiter zu Abschnitt 4</button>
+        </div>
+    </div>
+    
+    <!-- Abschnitt 4: Typische Jobcenter-Fälle -->
+    <div id="sec-4" class="section">
+        <h2>Abschnitt 4: Typische Jobcenter-Fälle</h2>
+        
+        <div class="case-box">
+            <h3>Fall 1: Der übersehene Lottogewinn</h3>
+            <p><strong>Sachverhalt:</strong> Kunde K gibt im Erstantrag (Januar) ordnungsgemäß an, im Dezember 5.000 € im Lotto gewonnen zu haben. Der Sachbearbeiter übersieht dies versehentlich und bewilligt volle Leistungen für 6 Monate.</p>
+            <p><strong>Prüfung:</strong> Der Bescheid ist ursprünglich rechtswidrig (Tatbestand § 45 SGB X erfüllt). K hat keine falschen Angaben gemacht (Nr. 2 scheidet aus). Wusste K, dass der Bescheid falsch ist? Wenn K als juristischer Laie dachte, das Geld aus dem Vorjahr zählt nicht, liegt keine grobe Fahrlässigkeit vor. K genießt Vertrauensschutz. Eine Rücknahme für die Vergangenheit ist nicht möglich.</p>
+        </div>
+        
+        <div class="case-box">
+            <h3>Fall 2: Der verschwiegene Nebenjob</h3>
+            <p><strong>Sachverhalt:</strong> Kunde B hat seit 2 Jahren einen Minijob, gibt diesen im WBA aber absichtlich nicht an. Das JC bewilligt ohne Anrechnung.</p>
+            <p><strong>Prüfung:</strong> Ursprünglich rechtswidrig. Vertrauensschutz scheidet nach § 45 Abs. 2 Satz 3 Nr. 2 SGB X (vorsätzlich unvollständige Angaben) aus. Rücknahme möglich.</p>
+        </div>
+
+        <div id="quiz-sec-4" class="quiz-container"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevSection()">Zurück</button>
+            <button class="btn" onclick="nextSection()">Weiter zu Abschnitt 5</button>
+        </div>
+    </div>
+
+    <!-- Abschnitt 5: Abgrenzung 45 / 48 -->
+    <div id="sec-5" class="section">
+        <h2>Abschnitt 5: Abgrenzung § 45 und § 48 SGB X</h2>
+        
+        <table style="width:100%; border-collapse: collapse; margin-bottom:20px;">
+            <tr style="background:var(--secondary); color:white;">
+                <th style="padding:10px; border:1px solid #ddd;">§ 45 SGB X (Rücknahme)</th>
+                <th style="padding:10px; border:1px solid #ddd;">§ 48 SGB X (Aufhebung)</th>
+            </tr>
+            <tr>
+                <td style="padding:10px; border:1px solid #ddd; vertical-align: top;">
+                    - Verwaltungsakt war <strong>schon bei Erlass (ursprünglich)</strong> rechtswidrig.<br>
+                    - Maßgeblich ist die Sach- und Rechtslage zum Zeitpunkt des Bescheiderlasses.<br>
+                    <div class="ar">القرار كان غير قانوني منذ لحظة إصداره (أصلاً).</div>
+                </td>
+                <td style="padding:10px; border:1px solid #ddd; vertical-align: top;">
+                    - Verwaltungsakt war bei Erlass <strong>rechtmäßig</strong>.<br>
+                    - Die Verhältnisse haben sich erst <strong>nachträglich</strong> (nach Erlass) geändert.<br>
+                    <div class="ar">القرار كان قانونياً عند إصداره. تغيرت الظروف لاحقاً.</div>
+                </td>
+            </tr>
+        </table>
+
+        <div id="quiz-sec-5" class="quiz-container"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevSection()">Zurück</button>
+            <button class="btn" onclick="nextSection()">Weiter zu Abschlussprüfung</button>
+        </div>
+    </div>
+
+    <!-- Abschnitt 10/11: Abschluss & Fallakte -->
+    <div id="sec-6" class="section">
+        <h2>Abschlussprüfung & Fallakte</h2>
+        <p>In dieser abschließenden Prüfung wird Ihr Wissen zu § 45 SGB X getestet, inklusive Abgrenzung zu § 48 SGB X und der Erstattung nach § 50 SGB X.</p>
+        
+        <div class="law-box">
+            <strong>Exkurs: § 50 SGB X (Erstattung)</strong><br>
+            Wurde ein VA aufgehoben (§ 48) oder zurückgenommen (§ 45), sind die bereits erbrachten Leistungen nach § 50 SGB X zu erstatten. Ohne Aufhebungsbescheid gibt es keinen Erstattungsbescheid (Kausalität!).
+            <div class="ar">المادة 50: يجب استرداد المبالغ المدفوعة إذا تم إلغاء أو سحب القرار الإداري.</div>
+        </div>
+
+        <div id="quiz-sec-6" class="quiz-container"></div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="prevSection()">Zurück</button>
+            <button class="btn" onclick="finishModule()">Modul abschließen & Auswerten</button>
+        </div>
+    </div>
+
+    <!-- Ergebnis Screen -->
+    <div id="sec-result" class="section">
+        <h2>Modul Abgeschlossen!</h2>
+        <h1 id="final-score" style="font-size: 3em; text-align:center;"></h1>
+        <h3 id="final-rating" style="text-align:center;"></h3>
+        
+        <div class="case-box" id="weak-areas" style="display:none;">
+            <h3>Ihre Schwachstellen zur Wiederholung:</h3>
+            <ul id="weak-areas-list"></ul>
+        </div>
+        
+        <div style="text-align:center; margin-top:30px;">
+            <button class="btn" onclick="location.reload()">Modul neu starten</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // App State
+    let state = {
+        lang: 'de', // de, de-ar
+        mode: 'learn', // learn, exam
+        score: 0,
+        maxScore: 0,
+        answered: 0,
+        currentSection: 0,
+        weakAreas: new Set()
+    };
+
+    const sectionIds = ['sec-start', 'sec-1', 'sec-2', 'sec-3', 'sec-4', 'sec-5', 'sec-6', 'sec-result'];
+
+    // Quiz Data
+    const quizData = {
+        'sec-1': [
+            {
+                type: 'mc', points: 1, topic: 'Grundbegriffe',
+                question: 'Was ist ein begünstigender Verwaltungsakt im SGB II?',
+                ar: 'ما هو القرار الإداري المنشئ لمصلحة في SGB II؟',
+                options: [
+                    { text: 'Ein Ablehnungsbescheid.', correct: false },
+                    { text: 'Ein Bewilligungsbescheid über Leistungen zur Sicherung des Lebensunterhalts.', correct: true },
+                    { text: 'Ein Anhörungsschreiben.', correct: false }
+                ],
+                explanation: 'Ein Bewilligungsbescheid begründet ein Recht auf Geldleistungen und ist damit begünstigend. Ein Anhörungsschreiben ist kein VA.',
+                arExp: 'قرار الموافقة يمنح حقاً في المزايا المالية وبالتالي فهو منشئ لمصلحة. خطاب الاستماع ليس قراراً إدارياً.',
+                norm: '§ 31 SGB X'
+            }
+        ],
+        'sec-2': [
+            {
+                type: 'subsumtion', points: 3, topic: 'Systematik',
+                question: 'Obersatz: Fraglich ist, ob der Bewilligungsbescheid zurückgenommen werden kann. Welcher Aufhebungsgrund muss für § 45 SGB X vorliegen?',
+                ar: 'السؤال: هل يمكن سحب قرار الموافقة؟ ما هو سبب الإلغاء الذي يجب أن يتوفر لتطبيق المادة 45؟',
+                options: [
+                    { text: 'Nachträgliche Änderung der Verhältnisse.', correct: false },
+                    { text: 'Ursprüngliche Rechtswidrigkeit bei Erlass des Bescheides.', correct: true }
+                ],
+                explanation: '§ 45 SGB X regelt ausschließlich die Rücknahme eines ursprünglich rechtswidrigen Verwaltungsaktes.',
+                norm: '§ 45 Abs. 1 SGB X'
+            }
+        ],
+        'sec-3': [
+            {
+                type: 'mc', points: 2, topic: 'Vertrauensschutz',
+                question: 'Ein Leistungsberechtigter liest im Bewilligungsbescheid, dass ihm monatlich 5.000 € statt 500 € überwiesen werden. Er gibt das Geld sofort für einen Urlaub aus und beruft sich auf Vertrauensschutz. Ist das Vertrauen schutzwürdig?',
+                ar: 'مستفيد يقرأ في القرار أنه سيحصل على 5000 يورو بدلاً من 500 يورو. أنفق المال فوراً في إجازة ويدعي حماية الثقة. هل ثقته جديرة بالحماية؟',
+                options: [
+                    { text: 'Ja, das Jobcenter hat den Fehler gemacht und er hat das Geld ausgegeben (Vermögensdisposition).', correct: false },
+                    { text: 'Nein, es liegt grobe Fahrlässigkeit vor, da sich die Fehlerhaftigkeit des Bescheides aufdrängen musste.', correct: true }
+                ],
+                explanation: 'Der Fehler war offensichtlich. Wer dies ignoriert, handelt grob fahrlässig. Vertrauensschutz ist nach § 45 Abs. 2 Satz 3 Nr. 3 SGB X zwingend ausgeschlossen.',
+                norm: '§ 45 Abs. 2 Satz 3 Nr. 3 SGB X'
+            }
+        ],
+        'sec-4': [
+            {
+                type: 'mc', points: 2, topic: 'Fälle (Kausalität)',
+                question: 'Kunde reicht Gehaltsabrechnung ein, Jobcenter heftet sie ungelesen ab und zahlt voll aus. Welcher Ausschlusstatbestand des § 45 Abs. 2 S. 3 SGB X könnte für das Jobcenter nützlich sein, um zurückzufordern?',
+                options: [
+                    { text: 'Nr. 2: Vorsätzlich falsche Angaben', correct: false },
+                    { text: 'Nr. 3: Bösgläubigkeit / grobe Fahrlässigkeit', correct: true }
+                ],
+                explanation: 'Da der Kunde die Unterlagen eingereicht hat, fallen Nr. 1 und 2 weg. Eine Rücknahme ist nur noch möglich, wenn der Kunde positiv wusste (oder grob fahrlässig nicht wusste), dass der Bescheid trotzdem falsch war.'
+            }
+        ],
+        'sec-5': [
+            {
+                type: '45or48', points: 1, topic: 'Abgrenzung 45/48',
+                question: 'Entscheide: Bescheid wird am 01.03. für sechs Monate erlassen. Am 15.04. nimmt der Kunde eine Arbeit auf und teilt dies nicht mit.',
+                options: [
+                    { text: '§ 45 SGB X', correct: false },
+                    { text: '§ 48 SGB X', correct: true }
+                ],
+                explanation: 'Bei Erlass am 01.03. war der Bescheid richtig. Die Verhältnisse änderten sich nachträglich am 15.04. Daher § 48 SGB X.',
+                norm: '§ 48 Abs. 1 SGB X'
+            },
+            {
+                type: '45or48', points: 1, topic: 'Abgrenzung 45/48',
+                question: 'Entscheide: Kunde nimmt am 15.02. Arbeit auf. Jobcenter erlässt am 01.03. (in Unkenntnis der Arbeit) einen Bewilligungsbescheid ab 01.03.',
+                options: [
+                    { text: '§ 45 SGB X', correct: true },
+                    { text: '§ 48 SGB X', correct: false }
+                ],
+                explanation: 'Die Arbeit wurde VOR Erlass des Bescheides aufgenommen. Der Bescheid war bei Erlass (01.03.) bereits falsch (ursprünglich rechtswidrig).',
+                norm: '§ 45 Abs. 1 SGB X'
+            }
+        ],
+        'sec-6': [
+            {
+                type: 'mc', points: 5, topic: 'Praxisprüfung Komplett',
+                question: 'Ein Bescheid wurde rechtswidrig erlassen, Vertrauensschutz scheidet aus (grobe Fahrlässigkeit). Wie lautet die korrekte Reihenfolge der behördlichen Entscheidungen?',
+                options: [
+                    { text: '1. Erstattungsbescheid (§ 50), 2. Rücknahmebescheid (§ 45)', correct: false },
+                    { text: '1. Anhörung (§ 24), 2. Rücknahmebescheid (§ 45) i.V.m Erstattung (§ 50)', correct: true }
+                ],
+                explanation: 'Vor Eingriffen ist anzuhören (§ 24 SGB X). Dann erfolgt die Rücknahme nach § 45 SGB X. Da nun der rechtliche Grund für das Behalten der Leistungen entfallen ist, wird im gleichen Bescheid die Erstattung nach § 50 SGB X gefordert.'
+            }
+        ]
+    };
+
+    function toggleArabic() {
+        const btn = document.getElementById('toggle-lang');
+        if (state.lang === 'de') {
+            state.lang = 'de-ar';
+            document.body.classList.add('show-ar');
+            btn.innerText = 'Modus: Deutsch + Arabisch';
+        } else {
+            state.lang = 'de';
+            document.body.classList.remove('show-ar');
+            btn.innerText = 'Modus: Deutsch';
+        }
+    }
+
+    function toggleExamMode() {
+        const btn = document.getElementById('toggle-mode');
+        if (state.mode === 'learn') {
+            state.mode = 'exam';
+            btn.innerText = 'Modus: Prüfung';
+            alert('Prüfungsmodus aktiviert! Lösungen werden erst am Ende angezeigt.');
+        } else {
+            state.mode = 'learn';
+            btn.innerText = 'Modus: Lernen';
+            alert('Lernmodus aktiviert! Sofortiges Feedback verfügbar.');
+        }
+    }
+
+    function renderQuizzes() {
+        state.maxScore = 0;
+        for (let sec in quizData) {
+            const container = document.getElementById('quiz-' + sec);
+            if (!container) continue;
+            container.innerHTML = '';
+            
+            quizData[sec].forEach((q, index) => {
+                state.maxScore += q.points;
+                
+                const qId = sec + '-' + index;
+                let html = `<div class="question-card" id="card-${qId}">
+                    <h4>Frage (${q.points} Punkt/e)</h4>
+                    <p><strong>${q.question}</strong></p>
+                    ${q.ar ? `<div class="ar">${q.ar}</div>` : ''}
+                    <div class="options-list">`;
+                
+                q.options.forEach((opt, optIdx) => {
+                    html += `<button class="option-btn" id="btn-${qId}-${optIdx}" onclick="answerQuestion('${sec}', ${index}, ${optIdx}, '${qId}')">${opt.text}</button>`;
+                });
+                
+                html += `</div>
+                    <div id="feedback-${qId}" class="feedback">
+                        <strong>Lösung:</strong> <span id="feedback-text-${qId}"></span>
+                        <div style="margin-top:10px;"><em>Begründung:</em> ${q.explanation}</div>
+                        ${q.arExp ? `<div class="ar">${q.arExp}</div>` : ''}
+                        ${q.norm ? `<div style="margin-top:5px; font-size:0.9em; color:#555;"><strong>Norm:</strong> ${q.norm}</div>` : ''}
+                    </div>
+                </div>`;
+                
+                container.innerHTML += html;
+            });
+        }
+        updateStats();
+    }
+
+    function answerQuestion(sec, qIndex, optIndex, qId) {
+        const question = quizData[sec][qIndex];
+        const isCorrect = question.options[optIndex].correct;
+        
+        // Disable buttons
+        question.options.forEach((_, idx) => {
+            document.getElementById(`btn-${qId}-${idx}`).disabled = true;
+        });
+        
+        const selectedBtn = document.getElementById(`btn-${qId}-${optIndex}`);
+        const feedbackDiv = document.getElementById(`feedback-${qId}`);
+        const feedbackText = document.getElementById(`feedback-text-${qId}`);
+        
+        state.answered++;
+        
+        if (isCorrect) {
+            state.score += question.points;
+            if (state.mode === 'learn') {
+                selectedBtn.classList.add('correct');
+                feedbackDiv.classList.add('success');
+                feedbackText.innerText = 'Richtig!';
+                feedbackDiv.style.display = 'block';
+            }
+        } else {
+            state.weakAreas.add(question.topic);
+            if (state.mode === 'learn') {
+                selectedBtn.classList.add('wrong');
+                feedbackDiv.classList.add('error');
+                feedbackText.innerText = 'Falsch.';
+                feedbackDiv.style.display = 'block';
+                // Show correct option
+                question.options.forEach((opt, idx) => {
+                    if (opt.correct) document.getElementById(`btn-${qId}-${idx}`).classList.add('correct');
+                });
+            }
+        }
+        
+        updateStats();
+    }
+
+    function updateStats() {
+        document.getElementById('score-display').innerText = `Punkte: ${state.score}`;
+        let totalQ = 0;
+        for (let sec in quizData) totalQ += quizData[sec].length;
+        document.getElementById('progress-display').innerText = `Fragen: ${state.answered}/${totalQ}`;
+    }
+
+    function switchSection(index) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(sectionIds[index]).classList.add('active');
+        state.currentSection = index;
+        window.scrollTo(0, 0);
+    }
+
+    function startModule() {
+        renderQuizzes();
+        document.getElementById('toggle-mode').disabled = true; // Lock mode
+        switchSection(1);
+    }
+
+    function prevSection() { if (state.currentSection > 1) switchSection(state.currentSection - 1); }
+    function nextSection() { if (state.currentSection < sectionIds.length - 1) switchSection(state.currentSection + 1); }
+
+    function finishModule() {
+        switchSection(sectionIds.length - 1);
+        const percent = state.maxScore > 0 ? Math.round((state.score / state.maxScore) * 100) : 0;
+        
+        let ratingText = '';
+        if (percent >= 90) ratingText = 'Hervorragend! § 45 SGB X sicher beherrscht.';
+        else if (percent >= 75) ratingText = 'Gute Kenntnisse – einzelne Bereiche wiederholen.';
+        else if (percent >= 60) ratingText = 'Grundkenntnisse vorhanden – Wiederholung empfohlen.';
+        else ratingText = 'Grundlagen von § 45 SGB X erneut lernen.';
+        
+        document.getElementById('final-score').innerText = `${percent}% (${state.score}/${state.maxScore} Punkte)`;
+        document.getElementById('final-rating').innerText = ratingText;
+        
+        if (state.weakAreas.size > 0) {
+            document.getElementById('weak-areas').style.display = 'block';
+            const ul = document.getElementById('weak-areas-list');
+            ul.innerHTML = '';
+            state.weakAreas.forEach(topic => {
+                ul.innerHTML += `<li>${topic}</li>`;
+            });
+        }
+        
+        // Show all feedbacks if in exam mode
+        if (state.mode === 'exam') {
+            document.querySelectorAll('.feedback').forEach(f => f.style.display = 'block');
+            document.querySelectorAll('.option-btn').forEach(b => {
+                // simple visual fix for exam mode reveal
+                if(b.disabled) b.style.opacity = '1';
+            });
+            alert("Prüfung beendet. Sie können nun über die 'Zurück' Buttons ihre falschen Antworten einsehen.");
+        }
+    }
+
+</script>
+</body>
+</html>
